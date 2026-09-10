@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Image Gallery Project</h1>
+    <div class="container">
+        <div class="filter-btn-container">
+            <button class="filter-btn" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="flower">Flower</button>
+            <button class="filter-btn" data-filter="city">City</button>
+            <button class="filter-btn" data-filter="animal">Animal</button>
+        </div>
+        <div class="img-container">
+            <!-- flowers category -->
+            <div class="img-card" data-category="flower">
+                <img src="flower-1.jpg" alt="flower">
+                <p class="caption">blooming flowers</p>
+            </div>
+            <div class="img-card" data-category="flower">
+                <img src="flower2.jpg" alt="flower">
+                <p class="caption">The earth laughs in flowers.</p>
+            </div>
+            <div class="img-card" data-category="flower">
+                <img src="flower-3.jpg" alt="flower">
+                <p class="caption">Bloom where you are planted</p>
+            </div>
+            <!-- nature category -->
+            <div class="img-card" data-category="nature">
+                <img src="nature-1.jpg" alt="nature">
+                <p class="caption">The poetry of the earth is never dead.</p>
+            </div>
+            <div class="img-card" data-category="nature">
+                <img src="nature-2.jpg" alt="nature">
+                <p class="caption">Men argue. Nature acts.</p>
+            </div>
+            <div class="img-card" data-category="nature">
+                <img src="nature-3.jpg" alt="nature">
+                <p class="caption">The poetry of the earth is never dead.</p>
+            </div>
+            <!-- animal category -->
+            <div class="img-card" data-category="animal">
+                <img src="animal-1.jpg" alt="animal">
+                <p class="caption">Live. Laugh. Play.</p>
+            </div>
+            <div class="img-card" data-category="animal">
+                <img src="animal-2.jpg" alt="animal">
+                <p class="caption">Loyal till end.</p>
+            </div>
+            <div class="img-card" data-category="animal">
+                <img src="animal-3.jpg" alt="animal">
+                <p class="caption">Animals are such agreeable friends.</p>
+            </div>
+            <!-- city images -->
+            <div class="img-card" data-category="city">
+                <img src="city-1.jpg" alt="city">
+                <p class="caption">happiness requires effort</p>
+            </div>
+            <div class="img-card" data-category="city">
+                <img src="city-2.jpg" alt="city">
+                <p class="caption">mental peace...</p>
+            </div>
+        </div>
+        <div class="lightbox" id="lightbox">
+        <img src="" alt="" id="lightbox-img">
+        <p id="lightbox-caption"></p>
+    </div>
+    </div>
+  
+
+    <script src="script.js">
+        const filterbtns = document.querySelectorAll(".filter-btn");
+const imgcards = document.querySelectorAll(".img-card");
+const lightbox =document.getElementById('lightbox');
+const lightboxImg= document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const closebtn= document.querySelector('.close-btn')
+filterbtns.forEach(btn => {
+    btn.addEventListener('click',() =>{
+        const filter = btn.getAttribute('data-filter');
+
+        imgcards.forEach(card =>{
+            const category= card.getAttribute("data-category");
+
+            if(filter==='all' || category===filter){
+                card.style.display='block';
+            }else{
+                card.style.display='none';
+            }
+        });
+    });
+});
+
+imgcards.forEach(card => {
+    card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const caption = card.querySelector('.caption');
+
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox-caption').textContent = caption.textContent;
+        document.getElementById('lightbox').classList.add('active');
+    });
+});
+
+imgcards.forEach(card => {
+    card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const caption = card.querySelector('.caption');
+
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = caption.textContent;
+        lightbox.classList.add('active');
+    });
+});
+imgcards.forEach(card => {
+    card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const caption = card.querySelector('.caption');
+
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = caption.textContent;
+        lightbox.classList.add('active');
+    });
+});
+
+
+
+lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+    }
+});
+
+
+    </script>
+</body>
+</html>
